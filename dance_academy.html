@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DDS | Dance Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --deep: #0D0A07;
+      --warm: #1A1410;
+      --cream: #F5EDD8;
+      --blush: #E8C4A0;
+      --text: #BFB09A;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--deep);
+      color: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* NOISE TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: linear-gradient(to bottom, rgba(13, 10, 7, 0.95), transparent);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    .logo span {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    nav ul a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 30% 80%, rgba(232, 196, 160, 0.05) 0%, transparent 60%);
+    }
+
+    /* Decorative circle */
+    .hero-circle {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: rotateSlow 30s linear infinite;
+    }
+
+    .hero-circle::before {
+      content: '';
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201, 168, 76, 0.1);
+      animation: rotateSlow 20s linear infinite reverse;
+    }
+
+    .dancer-silhouette {
+      width: 380px;
+      height: 460px;
+      position: absolute;
+      right: 10%;
+      top: 50%;
+      transform: translateY(-50%);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(-50%) translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-50%) translateY(-18px);
+      }
+    }
+
+    @keyframes rotateSlow {
+      from {
+        transform: translateY(-50%) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(-50%) rotate(360deg);
+      }
+    }
+
+    .hero-content {
+      padding-left: 8%;
+      max-width: 600px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 5.5rem);
+      line-height: 1.05;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+      opacity: 0;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      max-width: 420px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+      opacity: 0;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1.2rem;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--deep);
+      padding: 0.9rem 2.2rem;
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .btn-primary:hover {
+      background: var(--blush);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      color: var(--gold);
+      padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      background: transparent;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      background: rgba(201, 168, 76, 0.07);
+    }
+
+    /* SCROLL INDICATOR */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 1s forwards;
+      opacity: 0;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        transform: scaleY(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleY(1.2);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* STATS STRIP */
+    .stats {
+      background: var(--warm);
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      padding: 2.5rem 8%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 1rem;
+      border-right: 1px solid rgba(201, 168, 76, 0.12);
+    }
+
+    .stat:last-child {
+      border-right: none;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-top: 0.3rem;
+    }
+
+    /* CLASSES SECTION */
+    .section {
+      padding: 8rem 8%;
+    }
+
+    .section-header {
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* CLASSES GRID */
+    .classes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(201, 168, 76, 0.1);
+    }
+
+    .class-card {
+      background: var(--warm);
+      padding: 2.8rem 2.2rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .class-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+      transform-origin: left;
+    }
+
+    .class-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .class-card:hover {
+      background: #1f1a14;
+    }
+
+    .class-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      display: block;
+      filter: grayscale(0.3);
+    }
+
+    .class-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 0.8rem;
+      color: var(--cream);
+    }
+
+    .class-desc {
+      color: var(--text);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+
+    .class-meta {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--gold);
+    }
+
+    /* ABOUT SPLIT */
+    .about {
+      padding: 8rem 8%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8rem;
+      align-items: center;
+      background: var(--warm);
+    }
+
+    .about-visual {
+      position: relative;
+      height: 550px;
+    }
+
+    .about-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .about-frame-inner {
+      width: calc(100% - 30px);
+      height: calc(100% - 30px);
+      background: linear-gradient(135deg, #1a1410 0%, #0d0a07 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-frame-inner::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201, 168, 76, 0.12) 0%, transparent 70%);
+    }
+
+    .about-dancer {
+      font-size: 10rem;
+      position: relative;
+      z-index: 1;
+      animation: float 5s ease-in-out infinite;
+      filter: drop-shadow(0 0 40px rgba(201, 168, 76, 0.2));
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      width: 120px;
+      height: 120px;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .about-accent strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--deep);
+      line-height: 1;
+    }
+
+    .about-accent span {
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--deep);
+    }
+
+    .about-content .section-tag {
+      margin-bottom: 1rem;
+    }
+
+    .about-content p {
+      color: var(--text);
+      line-height: 1.9;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .about-content p:first-of-type {
+      font-size: 1.1rem;
+      color: var(--blush);
+    }
+
+    /* INSTRUCTORS */
+    .instructors-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 4rem;
+    }
+
+    .instructor-card {
+      text-align: center;
+    }
+
+    .instructor-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2a2018, #1a1410);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      transition: all 0.3s;
+    }
+
+    .instructor-card:hover .instructor-avatar {
+      border-color: var(--gold);
+      box-shadow: 0 0 30px rgba(201, 168, 76, 0.15);
+    }
+
+    .instructor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .instructor-style {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .instructor-bio {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* SCHEDULE */
+    .schedule {
+      padding: 6rem 8%;
+      background: var(--warm);
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .schedule-grid {
+      margin-top: 3rem;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(201, 168, 76, 0.1);
+    }
+
+    .schedule-col {
+      background: var(--deep);
+      padding: 1.5rem 1rem;
+    }
+
+    .schedule-day {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+    }
+
+    .schedule-item {
+      background: rgba(201, 168, 76, 0.05);
+      border-left: 2px solid var(--gold);
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.8rem;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .schedule-item:hover {
+      background: rgba(201, 168, 76, 0.12);
+    }
+
+    .schedule-time {
+      font-size: 0.68rem;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .schedule-class {
+      font-size: 0.82rem;
+      color: var(--cream);
+      font-weight: 500;
+    }
+
+    .schedule-level {
+      font-size: 0.65rem;
+      color: var(--text);
+      margin-top: 0.1rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* TESTIMONIALS */
+    .testimonials {
+      padding: 8rem 8%;
+      text-align: center;
+    }
+
+    .testimonials-slider {
+      max-width: 700px;
+      margin: 4rem auto 0;
+      position: relative;
+    }
+
+    .testimonial {
+      display: none;
+      animation: fadeUp 0.5s ease forwards;
+    }
+
+    .testimonial.active {
+      display: block;
+    }
+
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      line-height: 1.7;
+      font-style: italic;
+      color: var(--cream);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .testimonial-quote::before {
+      content: '"';
+      font-size: 5rem;
+      color: rgba(201, 168, 76, 0.15);
+      position: absolute;
+      top: -2rem;
+      left: -1rem;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    .testimonial-author {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .t-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+    }
+
+    .t-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .t-dot.active {
+      background: var(--gold);
+      width: 20px;
+      border-radius: 3px;
+    }
+
+    /* CTA BANNER */
+    .cta-banner {
+      padding: 7rem 8%;
+      background: linear-gradient(135deg, rgba(201, 168, 76, 0.08) 0%, rgba(232, 196, 160, 0.04) 100%);
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-banner::before {
+      content: 'DANCE';
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: 18vw;
+      font-weight: 700;
+      color: rgba(201, 168, 76, 0.03);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.2em;
+    }
+
+    .cta-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    .cta-banner h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .cta-banner p {
+      color: var(--text);
+      max-width: 500px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      position: relative;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #080605;
+      padding: 4rem 8% 2rem;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .logo {
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand p {
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-col ul a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+
+    .footer-col ul a:hover {
+      color: var(--cream);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-links a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .social-links a:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* INTERSECTION OBSERVER ANIMATIONS */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 1.2rem 2rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+
+      .hero-content {
+        padding-left: 6%;
+      }
+
+      .hero-circle,
+      .dancer-silhouette {
+        display: none;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .classes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+
+      .instructors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo"><span>DDS</span> Academy</div>
+    <ul>
+      <li><a href="#classes">Classes</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#schedule">Schedule</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-primary" style="padding: 0.65rem 1.5rem; font-size: 0.75rem;">Enroll Now</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-circle"></div>
+
+    <!-- SVG Dancer -->
+    <svg class="dancer-silhouette" viewBox="0 0 380 460" fill="none" xmlns="img.png">
+      <defs>
+        <linearGradient id="dancerGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#C9A84C" stop-opacity="0.6" />
+          <stop offset="100%" stop-color="#E8C4A0" stop-opacity="0.2" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="8" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <!-- Body -->
+      <ellipse cx="190" cy="80" rx="28" ry="32" fill="url(#dancerGrad)" filter="url(#glow)" />
+      <!-- Torso -->
+      <path d="M162 110 Q140 155 145 200 Q165 210 190 208 Q215 210 235 200 Q240 155 218 110 Z" fill="url(#dancerGrad)"
+        opacity="0.9" />
+      <!-- Left Arm (raised up-left) -->
+      <path d="M165 120 Q130 90 100 55" stroke="url(#dancerGrad)" stroke-width="14" stroke-linecap="round"
+        fill="none" />
+      <!-- Right Arm (extended right) -->
+      <path d="M215 125 Q260 110 300 125" stroke="url(#dancerGrad)" stroke-width="14" stroke-linecap="round"
+        fill="none" />
+      <!-- Skirt/Dress -->
+      <path d="M145 195 Q110 270 95 340 Q140 350 190 348 Q240 350 285 340 Q270 270 235 195 Z" fill="url(#dancerGrad)"
+        opacity="0.7" />
+      <!-- Left Leg -->
+      <path d="M155 340 Q145 390 135 430" stroke="url(#dancerGrad)" stroke-width="13" stroke-linecap="round"
+        fill="none" />
+      <!-- Right Leg (kicked out) -->
+      <path d="M225 340 Q260 380 290 400" stroke="url(#dancerGrad)" stroke-width="13" stroke-linecap="round"
+        fill="none" />
+      <!-- Hand left (fingers spread) -->
+      <circle cx="100" cy="55" r="8" fill="url(#dancerGrad)" opacity="0.8" />
+      <!-- Decorative dots -->
+      <circle cx="190" cy="155" r="4" fill="rgba(201,168,76,0.5)" />
+      <circle cx="175" cy="170" r="2.5" fill="rgba(201,168,76,0.3)" />
+      <circle cx="205" cy="170" r="2.5" fill="rgba(201,168,76,0.3)" />
+      <!-- Glow halo -->
+      <ellipse cx="190" cy="230" rx="120" ry="180" fill="rgba(201,168,76,0.03)" />
+    </svg>
+
+    <div class="hero-content">
+      <p class="hero-tag">Est. 2010 · Baramati · Malegaon, India</p>
+      <h1>Where Movement Becomes <em>Art</em></h1>
+      <p>A sanctuary for dancers of all forms — classical Bharatnatyam, contemporary, Bollywood, and more. Discover the
+        rhythm within you.</p>
+      <div class="hero-btns">
+        <a href="#classes" class="btn-primary">Explore Classes</a>
+        <a href="#about" class="btn-outline">Our Story</a>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal">
+      <span class="stat-num">1,200+</span>
+      <span class="stat-label">Students Trained</span>
+    </div>
+    <div class="stat reveal reveal-delay-1">
+      <span class="stat-num">18</span>
+      <span class="stat-label">Expert Instructors</span>
+    </div>
+    <div class="stat reveal reveal-delay-2">
+      <span class="stat-num">12</span>
+      <span class="stat-label">Dance Styles</span>
+    </div>
+    <div class="stat reveal reveal-delay-3">
+      <span class="stat-num">15+</span>
+      <span class="stat-label">Years of Excellence</span>
+    </div>
+  </div>
+
+  <!-- CLASSES -->
+  <section class="section" id="classes">
+    <div class="section-header reveal">
+      <div class="section-tag">What We Teach</div>
+      <h2 class="section-title">Our <em>Disciplines</em></h2>
+    </div>
+    <div class="classes-grid">
+      <div class="class-card reveal">
+        <span class="class-icon">🕉️</span>
+        <h3 class="class-name">Bharatnatyam</h3>
+        <p class="class-desc">India's classical treasure — an ancient art form blending emotion, music, rhythm, and
+          divine storytelling through precise mudras and footwork.</p>
+        <div class="class-meta">
+          <span class="meta-item">⏱ 90 min</span>
+          <span class="meta-item">All ages</span>
+        </div>
+      </div>
+      <div class="class-card reveal reveal-delay-1">
+        <span class="class-icon">✨</span>
+        <h3 class="class-name">Contemporary</h3>
+        <p class="class-desc">A fluid fusion of modern, lyrical, and postmodern techniques. Express the inexpressible
+          through free movement and emotional depth.</p>
+        <div class="class-meta">
+          <span class="meta-item">⏱ 75 min</span>
+          <span class="meta-item">12+ years</span>
+        </div>
+      </div>
+      <div class="class-card reveal reveal-delay-2">
+        <span class="class-icon">🎬</span>
+        <h3 class="class-name">Bollywood Fusion</h3>
+        <p class="class-desc">High-energy choreography blending filmi grace with folk elements — the heart and soul of
+          Indian popular dance culture.</p>
+        <div class="class-meta">
+          <span class="meta-item">⏱ 60 min</span>
+          <span class="meta-item">All ages</span>
+        </div>
+      </div>
+      <div class="class-card reveal">
+        <span class="class-icon">🌸</span>
+        <h3 class="class-name">Kathak</h3>
+        <p class="class-desc">The dance of storytellers — spins, intricate footwork, and graceful gestures rooted in
+          North India's Mughal-era court tradition.</p>
+        <div class="class-meta">
+          <span class="meta-item">⏱ 90 min</span>
+          <span class="meta-item">6+ years</span>
+        </div>
+      </div>
+      <div class="class-card reveal reveal-delay-1">
+        <span class="class-icon">🔥</span>
+        <h3 class="class-name">Hip Hop</h3>
+        <p class="class-desc">From breaking to popping and locking — we bring authentic street culture technique into a
+          structured, energizing class environment.</p>
+        <div class="class-meta">
+          <span class="meta-item">⏱ 60 min</span>
+          <span class="meta-item">10+ years</span>
+        </div>
+      </div>
+      <div class="class-card reveal reveal-delay-2">
+        <span class="class-icon">🌹</span>
+        <h3 class="class-name">Salsa & Latin</h3>
+        <p class="class-desc">Passion, footwork, and partnering — learn the sultry rhythms of salsa, bachata, and
+          cha-cha in a vibrant social atmosphere.</p>
+        <div class="class-meta">
+          <span class="meta-item">⏱ 60 min</span>
+          <span class="meta-item">16+ years</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-visual reveal">
+      <div class="about-frame">
+        <div class="about-frame-inner">
+          <span class="about-dancer">💃</span>
+        </div>
+      </div>
+      <div class="about-accent">
+        <strong>15+</strong>
+        <span>Years</span>
+      </div>
+    </div>
+    <div class="about-content reveal reveal-delay-2">
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title" style="margin-bottom: 2rem;">Passion <em>Born</em> in Dance</h2>
+      <p>Nritya Academy was founded with a single belief: dance is not a privilege — it is a birthright. In 2008, Guru
+        Meera Pillai opened our doors in the heart of Mumbai, determined to share the transformative power of movement
+        with everyone.</p>
+      <p>Today, we are home to classical maestros, contemporary choreographers, and young dreamers alike. Every student
+        who walks through our doors receives not just technique, but a lifelong relationship with the art form they
+        love.</p>
+      <p>Our curriculum blends rigorous classical training with contemporary expression, preparing students for stage,
+        competition, and most importantly — for life.</p>
+      <a href="#contact" class="btn-primary" style="display: inline-block; margin-top: 1rem;">Join Our Family</a>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section class="section">
+    <div class="section-header reveal" style="text-align:center">
+      <div class="section-tag" style="justify-content: center;">The Team</div>
+      <h2 class="section-title">Meet Our <em>Masters</em></h2>
+    </div>
+    <div class="instructors-grid">
+      <div class="instructor-card reveal">
+        <div class="instructor-avatar">🧘‍♀️</div>
+        <h3 class="instructor-name">Meera Pillai</h3>
+        <p class="instructor-style">Bharatnatyam · Founder</p>
+        <p class="instructor-bio">Trained under Padmashri Alarmel Valli, with 25 years of performance experience across
+          40+ countries.</p>
+      </div>
+      <div class="instructor-card reveal reveal-delay-1">
+        <div class="instructor-avatar">🕺</div>
+        <h3 class="instructor-name">Rahul Desai</h3>
+        <p class="instructor-style">Contemporary · Hip Hop</p>
+        <p class="instructor-bio">Featured artist on Dance India Dance, with advanced training from Alvin Ailey American
+          Dance Theater, NYC.</p>
+      </div>
+      <div class="instructor-card reveal reveal-delay-2">
+        <div class="instructor-avatar">💃</div>
+        <h3 class="instructor-name">Priya Sharma</h3>
+        <p class="instructor-style">Kathak · Bollywood</p>
+        <p class="instructor-bio">Jaipur Gharana trained, national award winner, and a choreographer for Bollywood's
+          leading productions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section class="schedule" id="schedule">
+    <div class="section-header reveal">
+      <div class="section-tag">Weekly Timetable</div>
+      <h2 class="section-title">Class <em>Schedule</em></h2>
+    </div>
+    <div class="schedule-grid">
+      <div class="schedule-col reveal">
+        <div class="schedule-day">Monday</div>
+        <div class="schedule-item">
+          <div class="schedule-time">7:00 AM</div>
+          <div class="schedule-class">Bharatnatyam</div>
+          <div class="schedule-level">Beginners</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">5:30 PM</div>
+          <div class="schedule-class">Contemporary</div>
+          <div class="schedule-level">Intermediate</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">7:00 PM</div>
+          <div class="schedule-class">Hip Hop</div>
+          <div class="schedule-level">All Levels</div>
+        </div>
+      </div>
+      <div class="schedule-col reveal reveal-delay-1">
+        <div class="schedule-day">Tuesday</div>
+        <div class="schedule-item">
+          <div class="schedule-time">9:00 AM</div>
+          <div class="schedule-class">Bollywood</div>
+          <div class="schedule-level">Kids (5-10)</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">6:00 PM</div>
+          <div class="schedule-class">Kathak</div>
+          <div class="schedule-level">Advanced</div>
+        </div>
+      </div>
+      <div class="schedule-col reveal reveal-delay-2">
+        <div class="schedule-day">Wednesday</div>
+        <div class="schedule-item">
+          <div class="schedule-time">7:00 AM</div>
+          <div class="schedule-class">Salsa</div>
+          <div class="schedule-level">Couples</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">5:30 PM</div>
+          <div class="schedule-class">Bharatnatyam</div>
+          <div class="schedule-level">Intermediate</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">7:30 PM</div>
+          <div class="schedule-class">Contemporary</div>
+          <div class="schedule-level">Advanced</div>
+        </div>
+      </div>
+      <div class="schedule-col reveal reveal-delay-3">
+        <div class="schedule-day">Thursday</div>
+        <div class="schedule-item">
+          <div class="schedule-time">9:00 AM</div>
+          <div class="schedule-class">Kathak</div>
+          <div class="schedule-level">Beginners</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">6:00 PM</div>
+          <div class="schedule-class">Bollywood</div>
+          <div class="schedule-level">Teens</div>
+        </div>
+      </div>
+      <div class="schedule-col reveal reveal-delay-3">
+        <div class="schedule-day">Saturday</div>
+        <div class="schedule-item">
+          <div class="schedule-time">8:00 AM</div>
+          <div class="schedule-class">Open Class</div>
+          <div class="schedule-level">All Welcome</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">10:00 AM</div>
+          <div class="schedule-class">Kids Workshop</div>
+          <div class="schedule-level">Ages 4-14</div>
+        </div>
+        <div class="schedule-item">
+          <div class="schedule-time">4:00 PM</div>
+          <div class="schedule-class">Salsa Social</div>
+          <div class="schedule-level">All Levels</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="section-header reveal">
+      <div class="section-tag" style="justify-content:center">Student Stories</div>
+      <h2 class="section-title">Words That <em>Move</em> Us</h2>
+    </div>
+    <div class="testimonials-slider reveal">
+      <div class="testimonial active">
+        <p class="testimonial-quote">DDS didn't just teach me to dance — it taught me who I am. Guru Meera's patience
+          and brilliance unlocked a version of myself I never knew existed.</p>
+        <p class="testimonial-author">Ananya Krishnan · Bharatnatyam · 6 years</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">I walked in at age 35 with two left feet and zero confidence. Eight months later, I
+          performed on stage. This place is truly magical.</p>
+        <p class="testimonial-author">Vikram Nair · Bollywood Fusion · 2 years</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-quote">The contemporary program here rivals anything I experienced abroad. Rahul sir's
+          classes are intense, innovative, and absolutely unforgettable.</p>
+        <p class="testimonial-author">Zara Mehta · Contemporary · 3 years</p>
+      </div>
+      <div class="t-dots">
+        <div class="t-dot active" onclick="showTestimonial(0)"></div>
+        <div class="t-dot" onclick="showTestimonial(1)"></div>
+        <div class="t-dot" onclick="showTestimonial(2)"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-banner" id="contact">
+    <h2 class="reveal">Your First Step <em>Starts Here</em></h2>
+    <p class="reveal reveal-delay-1">Book a free trial class and experience the Nritya difference. No experience
+      required — only the desire to move.</p>
+    <div class="reveal reveal-delay-2" style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="tel:+912212345678" class="btn-primary">📞 +91 7387296397 / 9665663909</a>
+      <a href="mailto:hello@nritya.in" class="btn-outline">✉ hello@nritya.in</a>
+    </div>
+    <p style="margin-top:2rem; color: var(--text); font-size:0.85rem;" class="reveal reveal-delay-3">📍 Branch No. 2 - Jamadar Ira Building, 4th Floor Titan Showroom Line,
+Shriram Nagar Chowk, Kasba Baramati</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo"><span>DDS</span> Academy</span>
+        <p>A space where movement becomes art, where technique meets soul, and where every dancer finds their voice.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Classes</h4>
+        <ul>
+          <li><a href="#">Bharatnatyam</a></li>
+          <li><a href="#">Kathak</a></li>
+          <li><a href="#">Contemporary</a></li>
+          <li><a href="#">Bollywood</a></li>
+          <li><a href="#">Hip Hop</a></li>
+          <li><a href="#">Salsa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Academy</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Instructors</a></li>
+          <li><a href="#">Schedule</a></li>
+          <li><a href="#">Events & Shows</a></li>
+          <li><a href="#">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Nritya Academy. All rights reserved.</span>
+      <div class="social-links">
+        <a href="#">ig</a>
+        <a href="#">yt</a>
+        <a href="#">fb</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Intersection Observer for reveal animations
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Testimonial slider
+    let current = 0;
+    const testimonials = document.querySelectorAll('.testimonial');
+    const dots = document.querySelectorAll('.t-dot');
+
+    function showTestimonial(index) {
+      testimonials[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = index;
+      testimonials[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    setInterval(() => {
+      showTestimonial((current + 1) % testimonials.length);
+    }, 4000);
+
+    // Smooth scroll for nav
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
